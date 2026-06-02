@@ -10,7 +10,20 @@ export default function Dashboard() {
   useEffect(() => {
     getHealth()
       .then(setHealth)
-      .catch(() => setError('Cannot reach API. Run npm run dev from project root.'));
+      .catch(() => {
+        const apiBase = import.meta.env.VITE_API_BASE;
+        if (import.meta.env.DEV) {
+          setError('Cannot reach API. Run npm run dev from project root.');
+        } else if (!apiBase) {
+          setError(
+            'Cannot reach API. Set VITE_API_BASE in Vercel to your Express API URL (not Streamlit), then redeploy.',
+          );
+        } else {
+          setError(
+            `Cannot reach API at ${apiBase}. Deploy the Node server (server/) and ensure VITE_API_BASE matches that host.`,
+          );
+        }
+      });
 
     getEvaluations()
       .then(setEvaluations)

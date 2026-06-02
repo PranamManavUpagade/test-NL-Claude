@@ -1,6 +1,10 @@
-# Deployment: Streamlit (backend) + Vercel (frontend)
+# Deployment: Render API + Vercel frontend (+ optional Streamlit)
 
-This document captures the minimal steps and files added to deploy the project with the backend monitored via Streamlit and the frontend deployed on Vercel.
+**Production API (for the React app):** deploy `server/` on Render — see **[DEPLOYMENT-RENDER.md](./DEPLOYMENT-RENDER.md)**.
+
+**Optional:** Streamlit app for a standalone Python evaluator UI (not used as `VITE_API_BASE`).
+
+This document captures the minimal steps and files added to deploy the project.
 
 1) Frontend (Vercel)
 
